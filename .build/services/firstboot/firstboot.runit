@@ -1,0 +1,21 @@
+#!/bin/bash
+
+set -e
+
+FIRSTBOOTD="/usr/local/bin/firstboot.d"
+FIRSTBOOTFLAGPATH="/var/firstBootFlag"
+
+if [ -d $FIRSTBOOTD ]; then
+    for file in $FIRSTBOOTD/*
+    do
+        if [[ -f $file ]]; then
+            FIRSTBOOTFLAG="$FIRSTBOOTFLAGPATH$(basename $file).flag"
+            if [ ! -f $FIRSTBOOTFLAG ]; then
+                $file
+                if [ $? -eq 0 ]; then
+                    touch $FIRSTBOOTFLAG
+                fi
+            fi
+        fi
+    done
+fi
