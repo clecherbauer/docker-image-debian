@@ -59,13 +59,13 @@ $aptInstall curl \
             libfontconfig1 \
             libfreetype6 \
             libpng16-16 \
-            mysql-client \
+            default-mysql-client \
             nano \
             openssh-client \
             sed \
+            supervisor \
             wget \
-            gnupg \
-            systemd
+            gnupg
 
 apt --fix-broken install -y
 
@@ -98,8 +98,8 @@ apt-get clean
 rm -Rf /var/lib/apt/lists/*
 rm -Rf /tmp/*
 
-find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en' |xargs rm -rf # throws rm error
-find /usr/share/doc -depth -type f ! -name copyright|xargs rm -f || true # throws rm error
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en' |xargs -r rm -r # throws rm error
+find /usr/share/doc -depth -type f ! -name copyright|xargs -r rm || true # throws rm error
 find /usr/share/doc -empty|xargs rmdir || true
 rm -Rf /usr/share/man /usr/share/groff /usr/share/info /usr/share/lintian /usr/share/linda /var/cache/man
 
