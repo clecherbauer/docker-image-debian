@@ -2,7 +2,7 @@ stages:
   - build
 
 variables:
-  IMAGE_NAME: $CI_REGISTRY/$CI_PROJECT_PATH:$CI_BUILD_REF_NAME
+  IMAGE_NAME: $CI_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_REF_NAME
 
 build:
   stage: build
